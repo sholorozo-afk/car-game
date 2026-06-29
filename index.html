@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Car Racing Game</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #111;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      font-family: 'Courier New', monospace;
+      color: #fff;
+      overflow: hidden;
+    }
+    #ui {
+      display: flex;
+      gap: 40px;
+      margin-bottom: 10px;
+      font-size: 18px;
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+    #ui span { color: #ffd700; }
+    canvas {
+      border: 3px solid #444;
+      border-radius: 4px;
+      display: block;
+    }
+    #overlay {
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0,0,0,0.75);
+    }
+    #overlay h1 { font-size: 48px; color: #ffd700; margin-bottom: 16px; letter-spacing: 4px; }
+    #overlay p  { font-size: 18px; color: #ccc; margin-bottom: 8px; }
+    #overlay .controls { margin: 16px 0; font-size: 15px; color: #aaa; line-height: 1.8; }
+    #overlay button {
+      margin-top: 20px;
+      padding: 12px 36px;
+      font-size: 20px;
+      font-family: inherit;
+      background: #ffd700;
+      color: #111;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+      letter-spacing: 2px;
+      transition: transform 0.1s;
+    }
+    #overlay button:hover { transform: scale(1.05); }
+    #score-final { font-size: 28px; color: #fff; margin: 10px 0; }
+  </style>
+</head>
+<body>
+  <div id="ui">
+    <div>SCORE: <span id="scoreDisplay">0</span></div>
+    <div>LEVEL: <span id="levelDisplay">1</span></div>
+    <div>LIVES: <span id="livesDisplay">3</span></div>
+  </div>
+  <canvas id="canvas" width="480" height="640"></canvas>
+
+  <div id="overlay">
+    <h1>🏎️ ROAD RACER</h1>
+    <p>Dodge traffic and survive as long as possible!</p>
+    <div class="controls">
+      ← → Arrow Keys or A/D — steer<br>
+      ↑ ↓ Arrow Keys or W/S — accelerate / brake<br>
+      Touch: tap left/right side of screen
+    </div>
+    <div id="score-final" style="display:none"></div>
+    <button id="startBtn">START GAME</button>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
