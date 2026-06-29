@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Car Game</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="container">
+    <canvas id="gameCanvas" width="480" height="640"></canvas>
+    <div id="ui">
+      <div id="score-board">
+        <span>Score: <span id="score">0</span></span>
+        <span>Hi: <span id="highScore">0</span></span>
+      </div>
+      <div id="overlay" class="visible">
+        <h1>CAR GAME</h1>
+        <p>Dodge traffic and survive as long as possible!</p>
+        <p class="controls">Arrow keys / WASD to move</p>
+        <button id="startBtn">START</button>
+      </div>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
